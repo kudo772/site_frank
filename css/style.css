@@ -1,121 +1,148 @@
-/* Reset minimal */
+/* ------------------------------
+   RESET / BASE
+------------------------------ */
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
 }
 
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f0f2f5;
-  color: #333;
+    background: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+    padding-top: 80px; /* espace pour le header fixe */
 }
 
-/* Header */
+/* ------------------------------
+   HEADER FIXE
+------------------------------ */
 header {
-  background-color: #0077ff;
-  padding: 20px 40px;
-  color: #fff;
-}
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #ffffffd9;
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #e5e5e5;
+    padding: 15px 30px;
+    z-index: 1000;
 
-header nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 header h1 {
-  font-size: 1.8rem;
+    font-size: 22px;
+    font-weight: 600;
 }
 
-header .btn {
-  background-color: #fff;
-  color: #0077ff;
-  padding: 10px 20px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: bold;
-  transition: background-color 0.3s;
+.nav-btn {
+    padding: 10px 18px;
+    background: #0078ff;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.2s;
 }
 
-header .btn:hover {
-  background-color: #e6e6e6;
+.nav-btn:hover {
+    background: #005fcc;
 }
 
-/* Hero section */
+/* ------------------------------
+   SECTION D'ACCUEIL
+------------------------------ */
 .hero {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 70vh;
-  text-align: center;
-  background: linear-gradient(135deg, #00c6ff, #0077ff);
-  color: #fff;
-  padding: 40px 20px;
+    max-width: 800px;
+    margin: 60px auto;
+    text-align: center;
+    padding: 20px;
 }
 
-.hero-content h2 {
-  font-size: 2rem;
-  margin-bottom: 20px;
+.hero h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    font-weight: 700;
 }
 
-.hero-content p {
-  font-size: 1.1rem;
-  margin-bottom: 30px;
+.hero p {
+    font-size: 18px;
+    opacity: 0.85;
+    margin-bottom: 40px;
 }
 
-.btn-primary {
-  background-color: #fff;
-  color: #0077ff;
-  font-weight: bold;
+/* ------------------------------
+   BOUTON PRINCIPAL CTA
+------------------------------ */
+.cta-btn {
+    display: inline-block;
+    padding: 14px 26px;
+    font-size: 18px;
+
+    background: #0078ff;
+    color: white;
+    border-radius: 12px;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: 0.25s;
+    box-shadow: 0px 4px 14px rgba(0,0,0,0.1);
 }
 
-.btn-primary:hover {
-  background-color: #e6e6e6;
+.cta-btn:hover {
+    background: #005fcc;
+    transform: translateY(-2px);
+    box-shadow: 0px 6px 18px rgba(0,0,0,0.15);
 }
 
-/* Form section */
-.form-section {
-  background: #fff;
-  padding: 40px;
-  margin: 40px auto;
-  border-radius: 12px;
-  max-width: 500px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+/* ------------------------------
+   RESPONSIVE
+------------------------------ */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 18px;
+    }
+
+    .hero h2 {
+        font-size: 26px;
+    }
+
+    .cta-btn {
+        font-size: 16px;
+        padding: 12px 20px;
+    }
+}
+/* ------------------------------
+   MODE SOMBRE
+------------------------------ */
+body.dark {
+    background: #121212;
+    color: #e5e5e5;
 }
 
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
+body.dark header {
+    background: rgba(20, 20, 20, 0.85);
+    border-bottom-color: #333;
 }
 
-label {
-  font-weight: bold;
+body.dark .cta-btn {
+    background: #0a84ff;
+    color: #fff;
 }
 
-input, textarea {
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
-  font-size: 1rem;
-  width: 100%;
+body.dark .cta-btn:hover {
+    background: #0066cc;
 }
 
-button.btn {
-  padding: 12px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: bold;
-  transition: background-color 0.3s;
+/* Section d'accueil */
+body.dark .hero h2 {
+    color: #fff;
 }
 
-/* Footer */
-footer {
-  text-align: center;
-  padding: 20px;
-  background: #0077ff;
-  color: #fff;
-  margin-top: 40px;
+body.dark .hero p {
+    color: #ccc;
 }

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Questionnaire Stop Cigarette</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/questionnaire.css">
+</head>
+<body>
+  <header>
+    <h1>Stop Cigarette</h1>
+    <button id="nightmode" class="nav-btn">🌙 / ☀️</button>
+  </header>
+
+  <main>
+    <section class="questionnaire-container" id="questions-container">
+      <!-- Les questions seront générées ici dynamiquement via JS -->
+    </section>
+  </main>
+
+  <script src="js/questionnaire.js"></script>
+  <script>
+  const toggleBtn = document.getElementById("nightmode");
+
+  // 1️⃣ Vérifier le mode sombre enregistré
+  if (localStorage.getItem("darkMode") === "true") {
+      document.body.classList.add("dark");
+      toggleBtn.textContent = "☀️"; // reflète l’état sombre
+  } else {
+      toggleBtn.textContent = "🌙"; // reflète l’état clair
+  }
+
+  // 2️⃣ Quand on clique sur le bouton
+  toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+
+      if(document.body.classList.contains("dark")){
+          localStorage.setItem("darkMode", "true");
+          toggleBtn.textContent = "☀️"; // icône soleil pour passer au clair
+      } else {
+          localStorage.setItem("darkMode", "false");
+          toggleBtn.textContent = "🌙"; // icône lune pour passer au sombre
+      }
+  });
+</script>
+
+
+</body>
+</html>
